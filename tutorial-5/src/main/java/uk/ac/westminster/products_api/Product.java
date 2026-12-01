@@ -1,6 +1,6 @@
 package uk.ac.westminster.products_api;
 
-public class Product {
+public abstract class Product {
     private Long id;
     private String name;
     private double price;
@@ -13,11 +13,13 @@ public class Product {
         this.price = price;
     }
 
+    // product cant answer this by itself, so every subclass has to
+    public abstract String getSummary();
+
     public Long getId() { return id; }
     public String getName() { return name; }
     public double getPrice() { return price; }
 
-    // jackson needs these to build a Product from the POST body
     public void setId(Long id) { this.id = id; }
     public void setName(String name) { this.name = name; }
     public void setPrice(double price) { this.price = price; }

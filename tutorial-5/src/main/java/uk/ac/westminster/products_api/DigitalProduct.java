@@ -1,9 +1,10 @@
 package uk.ac.westminster.products_api;
 
 // a DigitalProduct IS-A Product because it is still something we sell, it just gets downloaded
-public class DigitalProduct extends Product {
+public class DigitalProduct extends Product implements Discountable {
     private String downloadUrl;
     private double fileSizeMB;
+    private double discountedPrice;
 
     // jackson needs this empty one
     public DigitalProduct() {
@@ -14,13 +15,25 @@ public class DigitalProduct extends Product {
         super(id, name, price); // has to be the first line
         this.downloadUrl = downloadUrl;
         this.fileSizeMB = fileSizeMB;
+        this.discountedPrice = price;
     }
 
-    public String getDownloadUrl() {
-        return downloadUrl;
+    @Override
+    public String getSummary() {
+        return "Digital: " + getName() + " | Download: " + downloadUrl;
     }
 
-    public double getFileSizeMB() {
-        return fileSizeMB;
+    @Override
+    public void applyDiscount(double rate) {
+        // nothing is shipped so the full rate applies
+        this.discountedPrice = getPrice() * (1 - rate);
     }
+
+    @Override
+    public double getDiscountedPrice() {
+        return discountedPrice;
+    }
+
+    public String getDownloadUrl() { return downloadUrl; }
+    public double getFileSizeMB() { return fileSizeMB; }
 }
