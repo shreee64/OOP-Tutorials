@@ -36,7 +36,7 @@ public class InMemoryProductRepository implements ProductRepository {
 
     @Override
     public List<Product> findAll() {
-        return new ArrayList<>(store.values()); // a copy so nobody edits the storage by accident
+        return new ArrayList<>(store.values()); 
     }
 
     @Override
